@@ -57,3 +57,46 @@ if (!doc.exists) {
 ## Comment context
 
 Make sure all the comments and logs are written in French.
+
+## Tools and MCP
+
+This is the Gemini Code Assist config : 
+
+```json
+{
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  },
+  "hasSeenIdeIntegrationNudge": true,
+  "ide": {
+    "enabled": true
+  },
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "MY_PERSONAL_ACCESS_TOKEN"
+      }
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "MY_API_KEY"
+      ]
+    },
+    "google-maps-platform-code-assist": {
+      "command": "npx",
+      "args": ["-y", "@googlemaps/code-assist-mcp@latest"]
+    }
+  }
+}
+```
+
+When you are asked to to something with Github, ALWAYS try to use the MCP server. 
+If you need more info using the MCP, try running some commands to find the data you need, like "git remote -v" to find the repo link.
